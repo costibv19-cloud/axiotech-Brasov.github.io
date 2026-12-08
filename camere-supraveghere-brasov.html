@@ -21,7 +21,7 @@
   .callbar .cb-call{display:none}
   .callbar .cb-wa{border-radius:999px}
 }
-@media print{.callbar{display:none}}
+@media print{.callbar{display:none}}.callbar{transition:transform .25s ease,opacity .25s ease,visibility 0s linear 0s}.callbar.cb-hidden{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}@media (prefers-reduced-motion:reduce){.callbar,.callbar.cb-hidden{transition:none}}
 </style>
 
 <link rel="icon" type="image/png" href="favicon.png">
@@ -491,4 +491,4 @@ nav .dd-menu a.all{border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padd
     lb.addEventListener('click',function(e){if(e.target===lb) lb.close()});
   }
 })();
-</script><script>(function(){var d=document.getElementById("nav-svc");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script><nav class="callbar" aria-label="Contact rapid"><a class="cb-call" href="tel:+40750271425" aria-label="Sună la 0750 271 425">Sună</a><a class="cb-wa" href="https://wa.me/40750271425?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20ofert%C4%83%20pentru%20montaj%20camere%20de%20supraveghere%20%28Bra%C8%99ov%29." target="_blank" rel="noopener" aria-label="Scrie pe WhatsApp">WhatsApp</a></nav></body></html>
+</script><script>(function(){var d=document.getElementById("nav-svc");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script><nav class="callbar" aria-label="Contact rapid"><a class="cb-call" href="tel:+40750271425" aria-label="Sună la 0750 271 425">Sună</a><a class="cb-wa" href="https://wa.me/40750271425?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20ofert%C4%83%20pentru%20montaj%20camere%20de%20supraveghere%20%28Bra%C8%99ov%29." target="_blank" rel="noopener" aria-label="Scrie pe WhatsApp">WhatsApp</a></nav><script>(function(){var b=document.querySelector(".callbar");if(!b||!("IntersectionObserver" in window))return;var t=[].slice.call(document.querySelectorAll(".actions")).filter(function(a){return a.querySelector('a[href^="tel:"],a[href*="wa.me/"],.btn-wa')});var c=document.getElementById("contact");if(c)t.push(c);if(!t.length)return;var v=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.add(e.target);else v.delete(e.target)});b.classList.toggle("cb-hidden",v.size>0)});t.forEach(function(a){o.observe(a)})})();</script></body></html>
