@@ -1,0 +1,25 @@
+name: site-test
+
+# Verifică site-ul înainte de publicare. Nu publică nimic.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pagini, linkuri, poze, telefon, sitemap
+        run: python3 .github/tests/test_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Structura HTML
+        run: npx --yes html-validate@11.30.0 --config .github/tests/htmlvalidate.json $(ls *.html | grep -v '^google')
+      - name: Chei și parole
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --no-git --source /repo --redact --exit-code 1
